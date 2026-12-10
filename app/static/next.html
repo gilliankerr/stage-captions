@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14181F">
+<title>Backup Next – Odyssey phone captions</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+html,body{background:#14181F;color:#F5F5F5;height:100%}
+.page{min-height:100%;max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.badge{font-size:14px;font-weight:700;color:#000;padding:6px 10px;border-radius:999px}
+.box{background:#000;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lab{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8E959F}
+.pad button{border:none;color:#fff;background:#2E3540;border-radius:12px;min-height:64px;font-size:18px}
+#next{background:#FFB547;color:#000;font-size:28px;min-height:140px;border-radius:16px;border:none;width:100%}
+#take{background:none;color:#fff;border:2px solid #8A94A3;width:100%}
+</style>
+</head>
+<body>
+<div class="page">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<h1 style="font-size:22px">Backup Next</h1>
+<span class="badge" id="badge">…</span>
+</div>
+<p id="explain" style="margin:0;font-size:15px;color:#C9CFD8"></p>
+<p style="margin:0;font-size:15px"><a href="/help#settings" target="_blank" style="color:#FFB547">Help</a></p>
+<p id="off" class="alert bad" hidden>Human captioning is turned off. Turn it on under Settings on the setup page.</p>
+<div class="box" aria-live="polite">
+<div><div class="lab" id="nowLab">Showing now</div><div id="nowText" style="font-size:17px;margin-top:4px"></div></div>
+<div style="border-top:1px solid #2E3540;padding-top:12px"><div class="lab" style="color:#FFB547" id="nextLab">Next</div><div id="nextText" style="font-size:17px;margin-top:4px"></div></div>
+</div>
+<div style="flex-grow:1"></div>
+<button id="take" type="button">Take over</button>
+<div class="pad" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button id="back" type="button">Back</button>
+<button id="pause" type="button">Pause</button>
+</div>
+<button id="next" type="button">Next</button>
+</div>
+<script src="/static/next.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Productions and captions – Odyssey phone captions</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+<div class="brand"><b>Odyssey Theatre</b><span>Phone captions</span></div>
+<nav aria-label="Main">
+<a href="/setup">Run a demo</a>
+<a href="/setup/captions" aria-current="page">Productions and captions</a>
+<a href="/setup#settings" id="navSettings" hidden>Settings</a>
+<a href="/setup/passwords">Passwords</a>
+<a href="/help" target="_blank">Help</a>
+<a href="/logout">Sign out</a>
+</nav>
+</header>
+<main style="flex-direction:row;flex-wrap:wrap;align-items:flex-start">
+<section class="card" style="flex:1 1 300px;min-width:0;gap:12px" aria-labelledby="list-h">
+<h2 id="list-h">Productions</h2>
+<div class="prodlist" id="list" style="display:flex;flex-direction:column;gap:12px"></div>
+<button id="addBtn" type="button" style="border-style:dashed;border-color:#8A94A3">+ Add a production</button>
+</section>
+
+<div class="grow" id="editor" hidden>
+<section class="card" aria-labelledby="edit-h">
+<h2 id="edit-h" style="font-size:22px"></h2>
+<div class="grid2">
+<label class="field">Name in English<input type="text" id="title"></label>
+<label class="field">Name in French<input type="text" id="titleFr" lang="fr"></label>
+<label class="field">Author or speaker in English<input type="text" id="author" placeholder="For example Molière"></label>
+<label class="field">Author or speaker in French<input type="text" id="authorFr" lang="fr" placeholder="Leave empty if the same"></label>
+<label class="field">YouTube link<input type="url" id="youtube" placeholder="https://www.youtube.com/watch?v=…"></label>
+<label class="field">The actors speak<select id="spoken"><option value="fr">French</option><option value="en">English</option></select></label>
+</div>
+<p class="muted" style="margin:0">Phones show the name only when both are filled in, because everything before patrons choose a language must be in French and English. If the name is the same in both languages, type it twice. The author or speaker is shown in brackets after the name in each language. If the author is the same in both, type it once in English.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button id="saveDetails" class="primary" type="button">Save details</button>
+<button id="deleteBtn" type="button" style="border-color:var(--danger);color:var(--danger)">Delete production</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;font-size:15px">Caption table</span>
+<label for="file" class="drop" id="drop">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0B5A78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+<span style="font-size:18px;font-weight:700">Drop the caption table here, or choose a file</span>
+<span class="muted">Excel, Google Sheets download or CSV. One row per line.</span>
+<input id="file" type="file" accept=".csv,.xlsx,.tsv,.txt">
+</label>
+<p class="muted" style="margin:0">One column per language, for example <strong style="color:var(--ink)">Français</strong> and <strong style="color:var(--ink)">English</strong>, or just one of them. Every language in the table must be filled in on every row. Put each character's name beside each language: <strong style="color:var(--ink)">speaker Français</strong>, <strong style="color:var(--ink)">speaker English</strong>. Add a column for any other language (for example Español, with <strong style="color:var(--ink)">speaker Español</strong>) and it appears in the phones' language list. <a href="/setup/template.csv">Download a blank template</a> · <a href="/help#table" target="_blank">How to make a caption table</a></p>
+<p id="current" class="muted" style="margin:0"></p>
+</div>
+</section>
+
+<section class="card" id="namesCard" hidden aria-labelledby="names-h">
+<h2 id="names-h">Character names</h2>
+<p class="muted" style="margin:0">The names phones show above each line, from the caption table. Grey names are missing in that language, so phones show the name from the <strong>speaker</strong> column, or the French name. To change a name, correct the table and upload it again. <a href="/help#names" target="_blank">Help with character names</a></p>
+<div class="scroll"><table id="namesTable"></table></div>
+</section>
+
+<section class="card" id="checkCard" hidden aria-labelledby="check-h">
+<h2 id="check-h">Check before saving</h2>
+<div id="verdict" class="alert" role="alert"></div>
+<div class="chips" id="checkChips"></div>
+<div id="checkNotes" class="alert warn" role="status" hidden></div>
+<div id="checkNamesWrap" hidden style="display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;font-size:15px">Character names</span>
+<div class="scroll"><table id="checkNames"></table></div>
+</div>
+<div class="scroll"><table id="preview"></table></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end">
+<button id="againBtn" type="button">Upload a corrected table</button>
+<button id="saveCaptions" class="primary" type="button" disabled>Save captions</button>
+</div>
+</section>
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/captions.js"></script>
+</body>
+</html>

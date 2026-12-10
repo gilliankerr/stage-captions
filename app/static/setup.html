@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Run a demo – Odyssey phone captions</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+<div class="brand"><b>Odyssey Theatre</b><span>Phone captions</span></div>
+<nav aria-label="Main">
+<a href="/setup" aria-current="page">Run a demo</a>
+<a href="/setup/captions" id="navCaptions" hidden>Productions and captions</a>
+<a href="/setup/passwords" id="navPasswords" hidden>Passwords</a>
+<a href="/help" target="_blank">Help</a>
+<a href="/logout">Sign out</a>
+</nav>
+</header>
+<main>
+<p id="practice" class="alert" style="background:#FFF4DC;border:2px solid #FFB547" hidden><b>Practice mode.</b> Nothing is heard: when you press Start captions, the app plays back the play's own lines, so you can watch the captions move on a phone. To caption a real show, the server needs a speech service key instead.</p>
+<p id="nokey" class="alert bad" hidden>The speech service key isn't set on the server yet, so captions can't start. Add MISTRAL_API_KEY in the server settings.</p>
+
+<section class="card" aria-label="Choose what to show" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:16px 24px">
+<label class="field" style="flex:999 1 380px">Production
+<select id="production"></select>
+</label>
+<div class="chips" id="facts" style="flex:1 1 320px"></div>
+</section>
+
+<div class="row">
+<div class="grow">
+<section class="card" aria-labelledby="listen-h">
+<h2 id="listen-h">1. Start the captions</h2>
+<label class="field" style="max-width:560px">Where the sound comes from
+<select id="source">
+<option value="tab">The video on this page</option>
+<option value="mic">A microphone (built in, or plugged in, such as a stage microphone)</option>
+</select>
+</label>
+<p id="phoneNote" class="muted" hidden style="max-width:560px">On a phone or tablet, this page can't pick up the sound of its own video. To use the video, run this page on a computer. Or use the microphone: press Start captions, then play the video with the volume up, or let the microphone hear the room.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+<button id="startBtn" class="primary big" type="button">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+<span>Start captions</span></button>
+<div class="status" aria-live="polite">
+<b><span id="dot" class="dot"></span><span id="statusText">Ready</span></b>
+<span id="statusDetail" class="muted">Press Start captions, then play the video.</span>
+</div>
+</div>
+<div class="hearing" id="hearingBox" hidden>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<b>Sound</b>
+<div class="meter" id="meter" role="img" aria-label="Sound level"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<span id="soundHint" class="muted" style="font-size:15px"></span>
+</div>
+<div><b>Hearing:</b> <span id="hearing" class="muted">nothing yet</span></div>
+</div>
+<span class="muted" style="font-size:14px">No sound is saved.</span>
+</section>
+
+<section class="card" id="videoCard" style="padding:0;overflow:hidden;gap:0" aria-labelledby="video-h">
+<h2 id="video-h" style="padding:18px 24px 6px">2. Play the video</h2>
+<p class="muted" style="margin:0;padding:0 24px 14px">Start it from the beginning of the play, after any ad. Captions begin once the app recognises a line.</p>
+<div id="videoBox"></div>
+</section>
+
+<section class="card" aria-labelledby="now-h">
+<h2 id="now-h">What phones see now</h2>
+<div class="grid2">
+<div class="screen">
+<span class="label">Captions · <bdi id="previewLangName">English</bdi></span>
+<span class="who" id="pvWho"></span>
+<span id="pvLine" style="font-size:20px;line-height:1.35">Waiting for the first line.</span>
+</div>
+<div class="screen" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<span class="label">AI guesses</span>
+<button id="muteBtn" type="button" style="min-height:36px;padding:8px 12px;font-size:14px;border:none">Mute AI guesses</button>
+</div>
+<span id="pvHeard" style="font-size:18px;line-height:1.35"></span>
+<span id="pvGuess" class="guess"></span>
+</div>
+</div>
+<label class="field" style="max-width:260px">Preview language<select id="previewLang"></select></label>
+</section>
+</div>
+
+<aside class="card side" aria-labelledby="phones-h">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+<h2 id="phones-h">3. Guests scan the code</h2>
+<span id="phoneCount" style="color:var(--ok);font-weight:700">0 connected</span>
+</div>
+<div style="padding:16px;border:1px solid var(--line);border-radius:12px"><img src="/qr.svg" alt="QR code for guests' phones" style="width:100%;display:block"></div>
+<div style="text-align:center;display:flex;flex-direction:column;gap:4px">
+<span class="muted" style="font-size:14px">Or type</span>
+<span id="address" style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;word-break:break-all"></span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button id="fullBtn" class="primary" type="button" style="flex:1 1 140px">Show full screen</button>
+<a class="button" href="/setup/sign" target="_blank" style="flex:1 1 140px">Print a sign</a>
+</div>
+<div style="border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px">
+<div lang="en"><h3 style="font-size:16px">For your guests</h3>
+<ol style="margin:8px 0 0;padding-left:20px;font-size:15px">
+<li>Scan the code with your phone camera.</li><li>Choose your language.</li><li>Choose your text size, then tap Start captions.</li><li>Turn brightness down and silence notifications.</li></ol></div>
+<div lang="fr"><h3 style="font-size:16px">Pour vos invités</h3>
+<ol style="margin:8px 0 0;padding-left:20px;font-size:15px">
+<li>Scannez le code avec l'appareil photo.</li><li>Choisissez votre langue.</li><li>Choisissez la taille du texte, puis touchez Afficher les sous-titres.</li><li>Baissez la luminosité et coupez les notifications.</li></ol></div>
+</div>
+</aside>
+</div>
+
+<section id="settings" class="card" hidden>
+<details class="advanced">
+<summary><h2 id="settings-h" style="display:inline">Advanced settings</h2> <span class="muted" style="font-size:15px">(most people never need these)</span></summary>
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:16px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<label class="field" style="flex:1 1 320px">Theatre name <span class="muted" style="font-size:14px">(shown on every screen and the QR sign)</span>
+<input id="theatreName" type="text" maxlength="60" autocomplete="off"></label>
+<button id="saveTheatre" type="button">Save name</button>
+</div>
+<div class="grid2" style="gap:12px 32px">
+<label class="check" hidden><input type="checkbox" id="aiOffered"><span><b>Offer AI guesses on phones</b><span class="muted" style="font-size:14px">Labelled "AI version · may differ from the script". Swearing filtered.</span></span></label>
+<label class="check"><input type="checkbox" id="noiseFilter"><span><b>Filter background noise</b><span class="muted" style="font-size:14px">Try it when the sound is poor. It may also miss quiet or distant voices. Takes effect the next time you click Start captions.</span></span></label>
+<label class="check"><input type="checkbox" id="humanEnabled"><span><b>Show human captioning (backup Next)</b><span class="muted" style="font-size:14px">Off by default. Turn on to let a person cue lines from a phone.</span></span></label>
+</div>
+<div id="translateBox" hidden style="border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:18px;margin:0">Translation of AI guesses</h3>
+<p class="muted" id="translateNote" style="margin:0">The model that translates AI guesses into the other language. The change takes effect right away, for every production.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<label class="field" style="flex:1 1 320px">Model
+<select id="translateModel">
+<option value="">Standard (from the server settings)</option>
+<option value="google/gemini-3.5-flash-lite">Google Gemini 3.5 Flash-Lite</option>
+<option value="google/gemini-3.1-flash-lite">Google Gemini 3.1 Flash-Lite (older, cheaper)</option>
+<option value="google/gemini-3.5-flash">Google Gemini 3.5 Flash (stronger, costs more)</option>
+<option value="anthropic/claude-haiku-5.5">Anthropic Claude Haiku 5.5</option>
+<option value="deepseek/deepseek-v4-flash">DeepSeek V4 Flash</option>
+<option value="other">Other: type the OpenRouter model name</option>
+</select>
+</label>
+<label class="field" id="otherModelBox" style="flex:1 1 320px" hidden>OpenRouter model name
+<input id="otherModel" type="text" placeholder="for example google/gemini-3.5-flash-lite" autocomplete="off" spellcheck="false">
+</label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button id="tryModel" type="button">Try it</button>
+<button id="useModel" class="primary" type="button">Use this model</button>
+</div>
+<div id="tryResult" class="muted" aria-live="polite"></div>
+</div>
+<div id="humanBox" class="alert" style="background:var(--chip)" hidden>
+<span><b>Backup Next page:</b> <a href="/next" target="_blank"><span id="nextAddress"></span></a></span>
+<span class="muted">Sign in there as operator. Automatic captions pause while a person is cueing.</span>
+</div>
+</div>
+</details>
+</section>
+</main>
+
+<div id="full" hidden style="position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;z-index:10">
+<img src="/qr.svg" alt="QR code for guests' phones" style="height:min(70vh,80vw)">
+<span id="fullAddress" style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700"></span>
+<span style="font-size:24px">Sous-titres · Captions</span>
+<button id="closeFull" type="button">Close</button>
+</div>
+<dialog id="shareNote" aria-labelledby="share-h">
+<h2 id="share-h" style="margin-top:0">Next, your browser asks to share this tab</h2>
+<ol style="font-size:17px;line-height:1.5;padding-left:22px">
+<li>It shows a picture of this page. <b>That's normal.</b> Only the sound is used. Nothing is recorded or saved.</li>
+<li>If you see <b>Also share tab audio</b>, make sure it is turned on.</li>
+<li>Click <b>Share</b> or <b>Allow</b>.</li>
+<li>A bar saying this tab is being shared appears at the top. Leave it until the end.</li>
+</ol>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+<button id="shareCancel" type="button">Cancel</button>
+<button id="shareGo" class="primary" type="button">Continue</button>
+</div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/static/setup.js"></script>
+</body>
+</html>

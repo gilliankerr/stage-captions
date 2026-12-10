@@ -1,0 +1,14 @@
+.env
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/local/
+*.wav
+*.mp3
+tests/
+.git/
+*.md
+!docker-entrypoint.sh
+docs/
+.github/

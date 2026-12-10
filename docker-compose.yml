@@ -1,0 +1,26 @@
+# Elestio CI/CD: the app listens on 172.17.0.1:8080; Elestio's proxy adds HTTPS.
+services:
+  captions:
+    build: .
+    restart: always
+    ports:
+      - "172.17.0.1:8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      SETUP_PASSWORD: ${SETUP_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET}
+      PUBLIC_URL: ${PUBLIC_URL}
+      THEATRE_NAME: ${THEATRE_NAME:-}
+      OWN_DOMAIN: ${OWN_DOMAIN:-odysseytheatre.ca}
+      TRY_IT: ${TRY_IT:-0}
+      SPEECH_SERVICE: ${SPEECH_SERVICE:-mistral}
+      STT_MODEL: ${STT_MODEL:-nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY}
+      ELEVENLABS_MODEL: ${ELEVENLABS_MODEL:-scribe_v3_live}
+      ELEVENLABS_ZERO_RETENTION: ${ELEVENLABS_ZERO_RETENTION:-0}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      TRANSLATE_MODEL: ${TRANSLATE_MODEL:-google/gemini-3.5-flash-lite}
+      DEEPL_API_KEY: ${DEEPL_API_KEY}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      MISTRAL_STT_MODEL: ${MISTRAL_STT_MODEL:-voxtral-mini-transcribe-realtime-3-0}

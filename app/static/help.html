@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Help – Odyssey phone captions</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+.help{max-width:860px}
+.help h2{font-size:24px;margin-top:8px}
+.help h3{font-size:19px;margin-top:6px}
+.help p,.help li{font-size:17px;line-height:1.55}
+.help ol,.help ul{padding-left:24px;margin:0;display:flex;flex-direction:column;gap:8px}
+.help .toc a{display:block;padding:8px 0;font-size:17px}
+.help .tip{background:#E6EEF3;border-radius:12px;padding:14px 18px}
+.help .warn{background:#FFF4E0;border-radius:12px;padding:14px 18px}
+.help table{min-width:0}
+.help td,.help th{font-size:16px}
+.help kbd{font-family:inherit;font-weight:700;background:#F2F4F7;border:1px solid #C9CFD8;border-radius:6px;padding:1px 6px}
+.help .btn{font-weight:700;color:var(--ink);background:#F2F4F7;border:1px solid #C9CFD8;border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media print{.top,.noprint{display:none}.card{border:none;padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><b>Odyssey Theatre</b><span>Phone captions</span></div>
+<nav aria-label="Main">
+<a href="/setup">Run a demo</a>
+<a href="/setup/captions">Productions and captions</a>
+<a href="/help" aria-current="page">Help</a>
+</nav>
+</header>
+<main class="help">
+
+<section class="card">
+<h1 style="font-size:30px">Help: how to use phone captions</h1>
+<p style="margin:0">This app shows the actors' lines on guests' own phones, in French, English or another language, while a play or video is running. A computer listens to the performance and the captions move along by themselves.</p>
+<p style="margin:0"><strong>You need:</strong> a computer with <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong>, an internet connection, your role and its password (see <a href="#roles">Who signs in</a>), and the play's caption table (if it isn't loaded yet). Guests need only their phone and its mobile data or Wi-Fi.</p>
+<nav class="toc noprint" aria-label="On this page">
+<a href="#quick">1. Quick start: run a demo in 5 steps</a>
+<a href="#before">2. Before guests arrive: a 5-minute check</a>
+<a href="#guests">3. Helping guests with their phones</a>
+<a href="#add">4. Adding a play and its captions</a>
+<a href="#table">5. How to make a caption table</a>
+<a href="#names">6. Character names in other languages</a>
+<a href="#settings">7. Advanced settings: human captioning</a>
+<a href="#problems">8. If something goes wrong</a>
+<a href="#know">9. Good to know</a>
+<a href="#roles">Who signs in</a>
+</nav>
+<p class="noprint" style="margin:0"><button class="primary" type="button" id="printHelp">Print this help</button></p>
+</section>
+
+<section class="card" id="quick">
+<h2>1. Quick start: run a demo in 6 steps</h2>
+<ol>
+<li><strong>Open the setup page.</strong> In Edge or Chrome on the computer, go to this website and tap <strong>Staff sign-in</strong> at the top right (or add <strong>/setup</strong> at the end of the address). Choose the role <strong>Operator</strong>, type the operator password, then click <span class="btn">Sign in</span>. You stay signed in for about 14 hours.</li>
+<li><strong>Choose the play.</strong> At the top, under <strong>Production</strong>, pick the play. The grey labels show which language the actors speak and which languages phones can choose. Each play has its own QR code, so guests only see captions for the play in front of them.</li>
+<li><strong>Start the captions.</strong> Under <strong>Where the sound comes from</strong>, keep <strong>The video on this page</strong> for a demo. (For a live show, choose <strong>A microphone</strong>, such as a stage microphone plugged into the computer.) Click the big blue <span class="btn">Start captions</span> button. A short note explains the next box: your browser asks to share this tab and shows a picture of the page. That's normal; only the sound is used. Turn on <strong>Also share tab audio</strong> if you see it, then click <span class="btn">Share</span>.</li>
+<li><strong>Play the video</strong> from the beginning of the play, after any ad. Under the button, <strong>Sound</strong> should say "Sound is coming in" and <strong>Hearing</strong> shows the words the app hears. Captions begin once it recognises a line.
+<br><strong>Voices only:</strong> at a live show, send the computer only the actors' voices: ask the sound person for a separate mix (an "aux send") with just the actors' microphones, without music, sound effects or the audience. Music and noise make the captions less accurate, cost money while the app listens, and can stop it resting during the interval. With a single stage microphone, point it at the acting area and away from the speakers.
+<br><strong>Sound level:</strong> with <strong>The video on this page</strong>, your computer's volume doesn't matter, but the video must not be muted (its own speaker icon). With a microphone or sound desk, aim for about 2 to 4 green bars when people speak: not 1, and not always full. Set this at a rehearsal.</li>
+<li><strong>Show guests the QR code.</strong> On the right, under <strong>3. Guests scan the code</strong>, click <span class="btn">Show full screen</span> to show it large on a TV or projector, or <span class="btn">Print a sign</span>. Guests scan it with their phone camera. (See <a href="#guests">Helping guests</a>.)</li>
+<li><strong>Stop at the end.</strong> Click the red <span class="btn">Stop captions</span> button. That's it.</li>
+</ol>
+<p class="tip"><strong>Several plays at once:</strong> up to three plays (for example two productions and a demo) can run at the same time, each from its own computer. On each computer, choose that computer's play before pressing <span class="btn">Start captions</span>. Plays that are already running show <strong>· captions running</strong> in the list.</p>
+<p class="tip"><strong>Tip:</strong> while it runs, the box <strong>What phones see now</strong> shows exactly what guests are reading, so you can keep an eye on it without a phone.</p>
+</section>
+
+<section class="card" id="before">
+<h2>2. Before guests arrive: a 5-minute check</h2>
+<ol>
+<li>The computer is plugged in and connected to the internet.</li>
+<li>You can sign in (<strong>Staff sign-in</strong> at the top right of the main page) and the right play is chosen.</li>
+<li>The status beside the button says <strong>Ready</strong>. If a red box says the speech service key isn't set, see <a href="#problems">If something goes wrong</a>.</li>
+<li>Scan the QR code with <strong>your own phone</strong>. Tap a language, then <span class="btn">Start captions</span>. Leave your phone on that screen.</li>
+<li>On the computer, click <span class="btn">Start captions</span>, play the first minute of the video, and check that lines appear on your phone. Click <span class="btn">Stop captions</span> and go back to the start of the video.</li>
+</ol>
+</section>
+
+<section class="card" id="guests">
+<h2>3. Helping guests with their phones</h2>
+<p>Read these out, or point to the printed sign. They are also on the setup page in French and English.</p>
+<ol>
+<li>Open the phone camera and point it at the QR code. Tap the link that appears.</li>
+<li>Tap your language.</li>
+<li>Tap a text size (Small, Medium or Large). The example shows how big the captions will be. Then tap <span class="btn">Start captions</span>.</li>
+<li>To change the text size later, tap the screen, then the settings icon at the top right.</li>
+<li>Turn the screen brightness down and silence notifications.</li>
+</ol>
+<p class="tip"><strong>Keeping phones dark:</strong> on Android phones, captions open full screen, hiding the browser's address bar and the phone's own top bar. The square icon at the top right switches full screen on or off. iPhones don't allow web pages to go full screen; turning the phone sideways makes Safari's bars smaller. On every phone, the small top line and status line fade almost to black after a few seconds. A tap brings them back.</p>
+<h3>Common questions from guests</h3>
+<ul>
+<li><strong>"It says captions will start soon."</strong> That's normal before the play starts or before the first line is recognised. Keep the page open.</li>
+<li><strong>"The QR code does nothing."</strong> Check the phone has mobile data or is on Wi-Fi. They can also type the address shown under the QR code.</li>
+<li><strong>"I want to change language or size."</strong> Tap the small settings icon at the top right of the captions.</li>
+<li><strong>"This is the wrong play."</strong> When two plays are running at once, a <strong>Changer de pièce · Change play</strong> link appears under the <span class="btn">Continue</span> button and in the captions settings. It lists the plays that are running. Or scan the right play's QR code again.</li>
+<li><strong>"My screen went dark."</strong> Tap it. The captions come back on their own and catch up to the current line.</li>
+<li><strong>"Do I need an app or an account?"</strong> No. It works in the phone's normal web browser.</li>
+</ul>
+</section>
+
+<section class="card" id="add">
+<h2>4. Adding a play and its captions</h2>
+<ol>
+<li>On the setup page, click <span class="btn">Productions and captions</span> at the top.</li>
+<li>Click <span class="btn">+ Add a production</span> and type the play's name.</li>
+<li>Paste the YouTube link (if there is one), choose which language <strong>the actors speak</strong>, and click <span class="btn">Save details</span>.</li>
+<li>Under <strong>Caption table</strong>, drag the file into the dashed box, or click <strong>choose a file</strong>. (How to make one: see the next section.)</li>
+<li>The app checks the table. If it says <strong>Ready to save</strong>, look at the character names and the first lines shown, then click <span class="btn">Save captions</span>.</li>
+<li>If it says <strong>Not saved</strong>, it tells you what is missing (for example, French on line 14). Fix the table and click <span class="btn">Upload a corrected table</span>. Nothing changes until a table passes the check.</li>
+<li>To use the play, go back to <span class="btn">Run a demo</span> and choose it under <strong>Production</strong>.</li>
+</ol>
+<p class="warn"><strong>Note:</strong> you can't change the play while captions are running. Click <span class="btn">Stop captions</span> first.</p>
+</section>
+
+<section class="card" id="table">
+<h2>5. How to make a caption table</h2>
+<p>A caption table is a spreadsheet: one row for each caption, in the order the lines are spoken. You can make it in Excel or Google Sheets. In Google Sheets, use <strong>File › Download › Microsoft Excel</strong> or <strong>Comma-separated values</strong>, then upload that file.</p>
+<table>
+<thead><tr><th scope="col">speaker Français</th><th scope="col">Français</th><th scope="col">speaker English</th><th scope="col">English</th></tr></thead>
+<tbody>
+<tr><td>Viola</td><td>Amis, quel est ce pays ?</td><td>Viola</td><td>What country, friend, is this?</td></tr>
+<tr><td>Le Capitaine</td><td>L'Illyrie, madame.</td><td>Captain</td><td>This is Illyria, lady.</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>First row:</strong> the column names. Use <strong>speaker Français</strong>, <strong>Français</strong>, <strong>speaker English</strong> and <strong>English</strong>.</li>
+<li><strong>One or more languages.</strong> A table can have one language (for example only English) or several. Every language in the table must be filled in on every line: the app refuses a table with any missing, and never fills a gap by machine translation. With one language, guests skip the language choice.</li>
+<li><strong>More languages:</strong> add a column named after the language, for example <strong>Español</strong>, and a <strong>speaker Español</strong> column beside it for the names. It appears in the guests' language list automatically, and every row must be filled in.</li>
+<li><strong>Keep captions short.</strong> Split long speeches into several rows, about one or two sentences each. Short captions are easier to read and easier for the app to follow.</li>
+<li>Name language columns in that language or in English: <strong>中文</strong> or <strong>Chinese</strong>, <strong>العربية</strong> or <strong>Arabic</strong>. Arabic, Hebrew, Persian and Urdu are shown right to left on phones automatically.</li>
+<li>Each character's name goes in the table, beside each language (see <a href="#names">Character names</a>).</li>
+<li>Other columns (such as <strong>note</strong>) are allowed; the app ignores them.</li>
+<li>A blank template is on the <span class="btn">Productions and captions</span> page: click <strong>Download a blank template</strong>.</li>
+</ul>
+</section>
+
+<section class="card" id="names">
+<h2>6. Character names in other languages</h2>
+<p>Guests reading in French would rather see <strong>Le Capitaine</strong> than <strong>Captain</strong>, and guests reading in Chinese need the name in Chinese characters. So each language has its own name column in the caption table, right beside it. Copy the names from the translated script along with the lines.</p>
+<ul>
+<li><strong>Column names:</strong> the word <strong>speaker</strong> and the language: <strong>speaker Français</strong>, <strong>speaker English</strong>, <strong>speaker 中文</strong> (or <strong>speaker Chinese</strong>).</li>
+<li><strong>Fill in the name on every line</strong>, the same way each time. In Excel or Google Sheets you can copy a name down a column.</li>
+<li><strong>A plain speaker column</strong> (just <strong>speaker</strong>) is optional. Phones use it where a language has no name. Tables made before November 2026 with only a speaker column still work.</li>
+<li><strong>When you upload</strong>, the app lists each character's name in every language and points out lines with no name, or a character with two names in one language. You can still save. To fix a name, correct the table and upload it again.</li>
+<li>After saving, the list stays under <strong>Character names</strong> on the play's page.</li>
+</ul>
+<div class="tip">
+<h3 style="margin:0 0 6px">Example to check: Le Duc or Orsino?</h3>
+<p style="margin:0 0 8px">In <em>Twelfth Night</em>, the French translation (François-Victor Hugo, 1873) labels Orsino's speeches <strong>Le Duc</strong> (the Duke), so the <strong>speaker Français</strong> column says <strong>Le Duc</strong> where the English says <strong>Orsino</strong>. Ask yourself:</p>
+<ul>
+<li><strong>Will French readers know who it is?</strong> The other characters call him Orsino. A guest who sees "Le Duc" above his lines and hears "Orsino" on stage may not connect them.</li>
+<li><strong>Does it match the French text?</strong> The name above a line should match how the French captions refer to the character. Hugo writes "sir Tobie", so <strong>Sir Tobie</strong> is right for Sir Toby.</li>
+<li><strong>Is it the same everywhere?</strong> Use one name per character. Don't mix "Le Duc" and "Orsino".</li>
+</ul>
+<p style="margin:8px 0 0">For this play, either choice is reasonable: <strong>Le Duc</strong> follows the translator, <strong>Orsino</strong> matches what guests hear. To use Orsino, change the names in the <strong>speaker Français</strong> column and upload the table again.</p>
+</div>
+<ul>
+<li><strong>Roles need translating, names may not.</strong> "Captain" or "A Servant" usually changes; "Viola" usually doesn't.</li>
+<li><strong>Non-Latin alphabets</strong> (Chinese, Arabic, Japanese…): fill in every character, because a name in Latin letters looks out of place. Ask a translator: many famous characters already have accepted spellings.</li>
+<li><strong>The app never makes up or translates names.</strong> A missing name shows the name from the <strong>speaker</strong> column, or from the first language that has one.</li>
+</ul>
+</section>
+
+<section class="card" id="settings">
+<h2>7. Advanced settings: human captioning</h2>
+<p>At the bottom of the <span class="btn">Run a demo</span> page, click <strong>Advanced settings</strong> to open them. They are closed by default.</p>
+<h3>Show human captioning (backup Next)</h3>
+<p>Off unless you need it. When ticked, a person can move the captions by hand from a phone, for example if the automatic captions get lost:</p>
+<ol>
+<li>On a phone, open the address shown in the box and add <strong>/next</strong>. Sign in as <strong>operator</strong>.</li>
+<li>Press <span class="btn">Take over</span>. Automatic captions pause.</li>
+<li>Press the big <span class="btn">Next</span> as each new line starts. <span class="btn">Back</span> goes one line back; <span class="btn">Pause</span> clears the screen.</li>
+<li>Press <span class="btn">Hand back to automatic</span> to let the app follow on by itself again.</li>
+</ol>
+</section>
+
+<section class="card" id="problems">
+<h2>8. If something goes wrong</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td>"Please allow the microphone"</td><td>Click the small icon at the left of the browser's address bar, set <strong>Microphone</strong> to <strong>Allow</strong>, reload the page, and click <span class="btn">Start captions</span> again.</td></tr>
+<tr><td>"No sound yet" under the Start button</td><td>Check the video is playing with its own volume up. If you chose <strong>A microphone</strong> on a computer without one, choose <strong>The video on this page</strong> instead, click <span class="btn">Stop captions</span>, then <span class="btn">Start captions</span> again and turn on <strong>Also share tab audio</strong>.</td></tr>
+<tr><td>"Live" but no lines appear</td><td>Wait 20 seconds: the app needs to hear a few clear words first. If the video started with music or an advertisement, that's normal. If nothing appears after a minute, click <span class="btn">Stop captions</span> and <span class="btn">Start captions</span>.</td></tr>
+<tr><td>Captions skip short lines or arrive a little late</td><td>This is normal for automatic captions; they catch up on the next clear line. For an important show, consider human captioning (section 6).</td></tr>
+<tr><td>"Reconnecting…"</td><td>The internet connection dropped for a moment. It tries again by itself. If it says <strong>listening failed</strong>, check the internet, then click <span class="btn">Start captions</span>.</td></tr>
+<tr><td>"Captions for this production are already running on another device"</td><td>Another computer or tab is already running captions for <strong>this play</strong>. Check you chose the right play at the top. If it is the right play, stop the captions on the other computer, or close that tab and wait a minute.</td></tr>
+<tr><td>A guest's phone shows "Choose the play"</td><td>They opened the general address instead of a play's QR code. Ask them to tap the right play, or scan the QR code again.</td></tr>
+<tr><td>Red box: "speech service key isn't set"</td><td>The server is missing its listening key. Contact the person who looks after the captions server (below).</td></tr>
+<tr><td>Sent back to the sign-in page</td><td>Your sign-in ran out (after about 14 hours). Sign in again; nothing is lost.</td></tr>
+<tr><td>Guests' phones say "Connection lost"</td><td>Their phone lost internet. It reconnects by itself; ask them to check mobile data or Wi-Fi.</td></tr>
+<tr><td>The page won't open at all</td><td>Check the computer's internet. If other websites work, the captions server may be down: contact the person below.</td></tr>
+</tbody>
+</table></div>
+<p class="tip"><strong>Who looks after the captions server:</strong> Odyssey's Technology Advisor. Tell them what you saw, the time, and which play.</p>
+</section>
+
+<section class="card" id="roles">
+<h2>Who signs in</h2>
+<p style="margin:0">On the sign-in page, choose your <strong>Role</strong> and type that role's password:</p>
+<ul>
+<li><strong>operator</strong>: runs the captions during the show and prints the QR sign. Often the stage manager, on the same laptop.</li>
+<li><strong>manager</strong>: adds plays and uploads caption tables. Sets the operator password on the <strong>Passwords</strong> page.</li>
+<li><strong>admin</strong>: Odyssey only. Sets every password and the advanced settings.</li>
+</ul>
+<p class="tip" style="margin:0">Changing a password signs out everyone using the old one. Keep passwords in a password manager: the app can't show them again.</p>
+</section>
+<section class="card" id="know">
+<h2>9. Good to know</h2>
+<ul>
+<li><strong>Automatic captions are not perfect.</strong> They can be a little late or skip a short line. They never show a line before the computer has heard it.</li>
+<li><strong>This app records and saves no sound.</strong> While captions run, the sound goes to the listening service, Mistral. Mistral may keep it for up to 30 days to check for abuse, and does not use it to train its AI.</li>
+<li><strong>Guests need no account or app</strong>, only their phone's web browser.</li>
+<li><strong>Which browser:</strong> use Microsoft Edge or Google Chrome on the computer. Other browsers such as Firefox may not be able to send the sound. Guests' phones can use any browser.</li>
+<li><strong>Keep passwords private.</strong> The operator password lets someone run captions; the manager password lets someone change plays and captions. Guests never need one.</li>
+<li><strong>Listening costs a little money</strong> while captions run (about 50 cents an hour). Click <span class="btn">Stop captions</span> when you're done.</li>
+<li><strong>Intervals look after themselves.</strong> After about 3 minutes with no words, the app rests (nothing is charged) and starts listening again by itself when the sound returns. Guests' phones keep the last line. If you forget to stop, captions end by themselves after 45 minutes of silence, or 4 hours in all.</li>
+</ul>
+</section>
+</main>
+<script src="/static/help.js"></script>
+</body>
+</html>

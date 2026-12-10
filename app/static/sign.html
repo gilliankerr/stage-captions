@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Sign – Odyssey phone captions</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+@page{size:letter;margin:16mm}
+body{background:#fff}
+.sign{max-width:720px;margin:0 auto;padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:left;width:100%}
+ol{font-size:18px;padding-left:22px;margin:8px 0 0}
+@media print{.noprint{display:none}}
+</style>
+</head>
+<body>
+<div class="sign">
+<p class="noprint"><button class="primary" type="button" id="printSign">Print</button></p>
+<span style="font-family:'Space Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7A4A00">Odyssey Theatre</span>
+<span id="play" style="font-size:26px;font-weight:700"></span>
+<h1 style="font-size:44px;line-height:1.1">Sous-titres sur votre téléphone<br><span lang="en" style="color:#4A5361">Captions on your phone</span></h1>
+<img src="/qr.svg" alt="Code QR · QR code" style="width:320px;height:320px">
+<span id="addr" style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;word-break:break-all"></span>
+<div class="cols">
+<div><h2>Français</h2><ol><li>Scannez le code avec l'appareil photo.</li><li>Choisissez votre langue.</li><li>Choisissez la taille du texte, puis touchez Afficher les sous-titres.</li><li>Baissez la luminosité et coupez les notifications.</li></ol></div>
+<div lang="en"><h2>English</h2><ol><li>Scan the code with your phone camera.</li><li>Choose your language.</li><li>Choose your text size, then tap Start captions.</li><li>Turn brightness down and silence notifications.</li></ol></div>
+</div>
+<p style="color:#4A5361">Aucun compte, aucune application · <span lang="en">No account, no app</span></p>
+</div>
+<script src="/static/sign.js"></script>
+</body>
+</html>

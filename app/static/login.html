@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in – Odyssey phone captions</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top"><div class="brand"><b>Odyssey Theatre</b><span>Phone captions</span></div></header>
+<main style="max-width:480px">
+<form class="card" method="post" action="/login">
+<h1 style="font-size:24px">Odyssey Theatre<br><span style="font-weight:500">Sign in to set up captions</span></h1>
+<p id="wrong" class="alert bad" hidden>That role or password didn't work. Please try again.</p>
+<p id="needRole" class="alert" hidden></p>
+<p id="locked" class="alert bad" hidden>Too many wrong passwords from this connection. Please wait 15 minutes, then try again.</p>
+<label class="field">Role
+<select name="username" id="username" required autofocus>
+<option value="operator">Operator (runs captions)</option>
+<option value="manager">Manager (plays and tables)</option>
+<option value="admin">Admin (Odyssey only)</option>
+</select></label>
+<label class="field">Password<input type="password" name="password" autocomplete="current-password" required></label>
+<input type="hidden" name="next" id="next">
+<button class="primary" type="submit">Sign in</button>
+<p class="muted" style="margin:0">Guests don't need to sign in. They scan the QR code.</p>
+<p style="margin:0"><a href="/help">Help: how to use phone captions</a></p>
+</form>
+</main>
+<script src="/static/login.js"></script>
+</body>
+</html>
